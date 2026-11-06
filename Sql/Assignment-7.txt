@@ -1,1 +1,78 @@
 					Assignment-7
+
+select @@autocommit;
+
+Q.1
+start transaction;
+insert into member values(8,'harsh l','kolhapur','2026-05-10','Quarterly',700,2,120);
+commit;
+
+Q.2
+start transaction;
+insert into books(112,'java','ritesh l',960,'Database');
+rollback;
+
+Q.3
+select @@autocommit;
+set autocommit=0;
+
+start transaction;
+savepoint sp1;
+
+update member
+set penalty_amount=10
+where member_id=3;
+
+rollback to sp1;
+commit;
+
+Q.4
+set autocommit=0;
+start transaction;
+
+update books
+set cost=750
+where book_no=101;
+
+update books
+set book_name='sql theory' where book_no'=107;
+
+commit;
+
+Q.5
+set autocommit=0;
+start transaction;
+
+savepoint sp1;
+update books
+set cost=650
+where book_no=101;
+
+savepoint sp2; //dlt rollbacked possible
+delete from books
+where book_no=111;
+
+savepoint sp3;//dlt save permanantely
+
+
+Q.6
+rollback to sp1;
+ERROR 1305 (42000): SAVEPOINT sp1 does not exist
+after commit can't possible
+
+Q.7
+set autocommit=0;
+start transaction;
+
+savepoint sp1;
+update books
+set cost=650
+where book_no=101;
+
+savepoint sp2; //dlt rollbacked possible
+delete from books
+where book_no=111;
+
+savepoint sp3;//dlt save permanantely
+
+
