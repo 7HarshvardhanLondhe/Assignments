@@ -1,1 +1,60 @@
 					Assignment-8
+Q.1 Account creation
+.
+CREATE USER 'library_staff'@'localhost'
+IDENTIFIED BY 'staff123';
+
+.verify user creation-
+SELECT user, host
+FROM mysql.user
+WHERE user = 'library_staff';
+
+.Test login-
+mysql -u library_staff -p
+password-staff123
+
+but-CREATE USER only creates an account. It does not automatically provide access to databases or tables.
+Ex.. if the staff member needs access to the library database, the administrator must separately grant permissions.
+
+
+Q.2 Account Verification
+
+.SELECT user, host
+FROM mysql.user;
+
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| library_staff    | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| root             | localhost |
++------------------+-----------+
+.Verify Only Your Newly Created User
+SELECT user, host
+FROM mysql.user
+WHERE user = 'library_staff';
+
+#same execution method- from MySQL.server;
+	    - USE MySQL;
+		Select user,host
+		from user;
+
+Q.3 
+use 1 database first then
+.
+GRANT SELECT
+ON sql_assignments.Books
+TO 'library_staff'@'localhost';
+
+.Verify Granted Permission
+SHOW GRANTS FOR 'library_staff'@'localhost';
+
+.Test the Permission
+
+Q.4-Grant INSERT Permission on Issue Table
+
+
+
+
