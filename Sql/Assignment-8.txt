@@ -54,7 +54,12 @@ SHOW GRANTS FOR 'library_staff'@'localhost';
 .Test the Permission
 
 Q.4-Grant INSERT Permission on Issue Table
+db-sql_assignments
+tbl-lib_issue
 
+GRANT INSERT
+ON sql_assignments.lib_issue
+TO 'library_staff'@'localhost';
 
 
 

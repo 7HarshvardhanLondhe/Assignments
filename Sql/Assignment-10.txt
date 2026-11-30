@@ -1,0 +1,78 @@
+Q.1
+create function annual_salary(Salary decimal(10,2))
+returns decimal(10,2)
+deterministic
+begin
+declare yearly_salary decimal(10,2);
+set yearly_salary=salary * 12;
+return yearly_salary;
+end#
+
+select annual_salary(9000);
+for all
+
+select first_name,salary,annual_salary(salary) as "Yearly_salary" from employees;
+
+Q.2
+delimiter #
+CREATE FUNCTION Calculate_Bonus(Salary DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE bonus_amount DECIMAL(10,2);
+    
+    IF Salary >= 80000 THEN
+        SET bonus_amount = Salary * 0.20;
+    ELSEIF Salary >= 50000 THEN
+        SET bonus_amount = Salary * 0.10;
+    ELSE
+        SET bonus_amount = Salary * 0.05;
+    END IF;
+    
+    RETURN bonus_amount;
+END#
+delimiter ;
+
+CHECK-
+select first_name,salary,calculate_bonus(salary) as "actual_bonus" from employees;
+
+SELECT calculate_bonus(9000);
+
+
+Q.3
+delimiter #
+create function salary_grade(salary decimal(10,2))
+returns varchar(1)
+deterministic
+begin
+	declare grade varchar(1);
+	if salary >= 24000 then
+		set grade='A';
+	elseif salary >= 10000 then 
+		set grade='B';
+	else
+		set grade='C';
+	end if;
+	return grade;
+end#
+
+CHECK-select salary_grade(24000);
+      select first_name,salary,annual_salary(salary),
+       salary_grade(salary) from employees;
+
+Q.4
+delimiter #
+CREATE FUNCTION Employee_Exists(p_employee_id INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE v_exists INT DEFAULT 0;
+    
+    IF EXISTS (SELECT 1 FROM employees WHERE employee_id = p_employee_id) THEN
+        SET v_exists = 1;
+    END IF;
+    
+    RETURN v_exists;
+END#
+
+CHECK-SELECT Employee_Exists(101) AS Is_Present;

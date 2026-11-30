@@ -64,6 +64,7 @@ add column reference varchar(30);
 
 Q.7
 #direct dlt not possible
+
 alter table Issue
 drop column reference;
 

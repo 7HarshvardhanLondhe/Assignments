@@ -42,6 +42,7 @@ set min_salary = min_salary*0.10;
 
 Q.5
 #Don't put a condition in the SET clause.
+
 update employees
 set EMAIL='not available'
 where department_id=80
